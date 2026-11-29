@@ -6,7 +6,7 @@ Feature: Resreva de habitaciones
 
   @smoke @regresseion @limpiar-reserva
   Scenario: Reservar una habitacion con datos validos
-    Given que Lucia quiere reservar la habitacion Single por 2 noces
+    Given que Lucia quiere reservar la habitacion Single por 2 noches
     When completa la reserva con los siguientes datos
       | nombre   | Lucia                   |
       | apellido | Torres                  |
@@ -19,7 +19,6 @@ Feature: Resreva de habitaciones
   Scenario Outline: El resumen calcula el total de <noches> noches en la habitalacion <habitacion>
     Given que Lucia quiere reservar la habitacion <habitacion> por <noches> noches
     Then ve que el total a paga es "<total>"
-
     Examples:
       | habitacion | noches | total |
       | Single     | 1      | £140  |
@@ -28,13 +27,13 @@ Feature: Resreva de habitaciones
 
   @regression @validaciones
   Scenario Outline: No permite reservar cuando <caso>
-    When completa la reservar con los siguientes datos
+    Given que Lucia quiere reservar la habitacion Single por 2 noches
+    When completa la reserva con los siguientes datos
       | nombre   | <nombre>   |
       | apellido | <apellido> |
       | correo   | <correo>   |
       | telefono | <telefono> |
-    Then ve el error "<error>"
-
+    Then ve el error al reservar "<error>"
     Examples:
       | caso                     | nombre | apellido | correo                  | telefono      | error                               |
       | el nombre es muy corto   | Lu     | Torres   | lucia.torres@correo.com | +51 987654321 | size must be between 3 and 18       |

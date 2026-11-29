@@ -9,7 +9,7 @@ public enum Habitacion {
     Habitacion(int id) {
         this.id = id;
     }
-    public int getId() {
+    public int id() {
         return id;
     }
 }
